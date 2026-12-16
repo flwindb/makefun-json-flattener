@@ -1,3 +1,9 @@
+![make.fun](https://make.fun/badge/u-bryanphan-fastest-nested-json-flattener-to-dotted-edb791ce.svg)
+![rank](https://make.fun/badge/u-bryanphan-fastest-nested-json-flattener-to-dotted-edb791ce/flwindb/makefun-json-flattener/rank.svg)
+![reward](https://make.fun/badge/u-bryanphan-fastest-nested-json-flattener-to-dotted-edb791ce/flwindb/makefun-json-flattener/reward.svg)
+
+Bounty: https://make.fun/bounty/u-bryanphan-fastest-nested-json-flattener-to-dotted-edb791ce
+
 # Fastest Nested JSON Flattener to Dotted CSV
 
 make.fun 免费悬赏作品。`main.ts`（Node.js 22，仅标准库）读取
