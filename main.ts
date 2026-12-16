@@ -5,13 +5,11 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 // into dotted column names, keeps arrays as compact JSON text in one cell,
 // and writes CSV with columns in JavaScript default string sort order.
 
+const NEEDS_QUOTE = /[",\n\r]/;
+
 function quoteIfNeeded(s: string): string {
-  if (
-    s.indexOf(',') !== -1 ||
-    s.indexOf('"') !== -1 ||
-    s.indexOf('\n') !== -1 ||
-    s.indexOf('\r') !== -1
-  ) {
+  // One regex scan instead of four indexOf passes over the string.
+  if (NEEDS_QUOTE.test(s)) {
     return '"' + s.replaceAll('"', '""') + '"';
   }
   return s;
@@ -68,6 +66,18 @@ function convert(text: string): string {
   const lines: string[] = new Array(rows.length + 1);
   lines[0] = names.map(quoteIfNeeded).join(',');
 
+  // Cache comma runs: sparse rows reuse the same gap widths constantly,
+  // so build each run once instead of calling ','.repeat per gap.
+  const commaRuns: string[] = [''];
+  const commas = (n: number): string => {
+    let run = commaRuns[n];
+    if (run === undefined) {
+      run = ','.repeat(n);
+      commaRuns[n] = run;
+    }
+    return run;
+  };
+
   // Build each row sparsely: only the filled cells are materialized,
   // gaps become runs of commas. This keeps wide sparse tables fast.
   for (let i = 0; i < rows.length; i++) {
@@ -78,15 +88,17 @@ function convert(text: string): string {
     }
     entries.sort((a, b) => a[0] - b[0]);
 
-    const parts: string[] = [];
+    let line = '';
     let prev = -1;
     for (let k = 0; k < entries.length; k++) {
       const idx = entries[k][0];
-      parts.push(','.repeat(idx - prev - 1) + (prev === -1 ? '' : ',') + entries[k][1]);
+      // commas(idx - prev) covers the gap plus the separator before
+      // this cell; for the first cell prev is -1, so it is just the gap.
+      line += commas(idx - prev - (prev === -1 ? 1 : 0)) + entries[k][1];
       prev = idx;
     }
-    parts.push(','.repeat(prev === -1 ? Math.max(ncols - 1, 0) : ncols - 1 - prev));
-    lines[i + 1] = parts.join('');
+    line += commas(prev === -1 ? Math.max(ncols - 1, 0) : ncols - 1 - prev);
+    lines[i + 1] = line;
   }
 
   return lines.join('\n') + '\n';
