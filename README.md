@@ -2,7 +2,7 @@
 ![rank](https://make.fun/badge/u-bryanphan-fastest-nested-json-flattener-to-dotted-edb791ce/flwindb/makefun-json-flattener/rank.svg)
 ![reward](https://make.fun/badge/u-bryanphan-fastest-nested-json-flattener-to-dotted-edb791ce/flwindb/makefun-json-flattener/reward.svg)
 
-Bounty: https://make.fun/bounty/u-bryanphan-fastest-nested-json-flattener-to-dotted-edb791ce
+[Bounty on make.fun](https://make.fun/bounty/u-bryanphan-fastest-nested-json-flattener-to-dotted-edb791ce)
 
 # Fastest Nested JSON Flattener to Dotted CSV
 
